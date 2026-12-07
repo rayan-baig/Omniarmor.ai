@@ -7,6 +7,23 @@
     <p class="eyebrow">{{ g.org.name }} · {{ today.strftime('%B') }} {{ today.day }}, {{ today.year }}</p>
     <h1>Overview</h1>
   </div>
+  {#- 1.30.0: the status totals below (blocked, warnings, cleared, without a reading), drawn as a ring that fills
+      once as the page opens (app.css; still with less motion). Decorative: the totals and their bar say it. -#}
+  {%- if total %}
+  {%- set ns = namespace(at=0) %}
+  <svg class="gx-ring" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true" focusable="false" data-gx-ring>
+    <circle class="gx-ring-track" cx="60" cy="60" r="50" pathLength="100"/>
+    <g transform="rotate(-90 60 60)">
+    {%- for level in ['BLOCKED', 'WARNING', 'CLEARED', 'NONE'] %}{% if counts[level] %}
+      {%- set share = counts[level] * 100.0 / total %}
+      <circle class="gx-ring-seg {{ level }}" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="{{ '%.2f'|format([share - 0.8, 0.2]|max) }} 100" stroke-dashoffset="{{ '%.2f'|format(-ns.at) }}"/>
+      {%- set ns.at = ns.at + share %}
+    {%- endif %}{% endfor %}
+    </g>
+    <path class="gx-ring-mark" d="M60 34 L79 41 V57 C79 70 70 79 60 83 C50 79 41 70 41 57 V41 Z"/>
+    <path class="gx-ring-tick" d="M51 58 L58 65 L70 51"/>
+  </svg>
+  {%- endif %}
 </div>
 {% if location_nudge %}
 <section class="offer-card mb" data-location-offer>

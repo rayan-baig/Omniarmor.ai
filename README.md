@@ -101,7 +101,7 @@ a compliance professional for your jurisdiction.
 python3 -m venv .venv && . .venv/bin/activate   # Python 3.11, as in the Dockerfile; 3.13 works too
 pip install -r requirements.txt -c constraints.txt
 flask --app wsgi run --port 8000          # development, at http://localhost:8000
-python3 -m unittest discover -s tests     # 1358 tests
+python3 -m unittest discover -s tests     # 1415 tests
 flask --app wsgi seed-demo --force demo.db   # a made-up demo workspace (docs/OPERATIONS.md, section 6)
 ```
 
@@ -131,6 +131,7 @@ on first: [docs/STAGING.md](docs/STAGING.md).
 | `omni_armor_rules/` | The 540 rules (`group_1.py` … `group_12.py`) and the one `evaluate` every rule uses |
 | `omni_armor_platform.py` | The original engine: 25 detailed checks and the console demo |
 | `dashboard/` | A standalone demo page of all 540 checks, built from the catalog |
+| `omniarmor_app/static/gx/` | The moving graphics (1.30.0): the signature shield's 3D scene (`shield3d.js`, hand-written WebGL, our own code, no third-party library, model or art), its loader (`gx.js`), and the posters, badges and app screens `tools/gx_render.py` makes |
 | `tools/load_test.py` | The load test and the timing of the scheduled sweeps ([docs/LOAD-TEST.md](docs/LOAD-TEST.md)) |
 | `tests/` | Tests for the engine, the catalog, the web app and the dashboard |
 | `Dockerfile`, `docker-compose.yml`, `Caddyfile`, `render.yaml`, `.github/workflows/ci.yml` | Packaging, hosting and automatic test runs |

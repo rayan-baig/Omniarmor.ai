@@ -1,0 +1,44 @@
+{#- The moving graphics (1.30.0): the signature shield and the app in its devices. static/gx/gx.js adds the motion;
+    without it (or with less motion asked for) each shows its picture, already finished. -#}
+{% macro shield_stage(cls, sizes) -%}
+{#- The shield, with check marks that orbit it and lock into its ring. The poster is the 3D scene's first frame, in
+    the exact box its canvas takes over (shield3d.js); someone who asks for less motion is shown the scene after
+    the checks have locked in instead. Decorative: the headline and buttons beside it say what it means. -#}
+{%- set start = url_for('static', filename='gx/shield-start-480.webp') ~ ' 480w, ' ~ url_for('static', filename='gx/shield-start-960.webp') ~ ' 960w' %}
+{%- set done = url_for('static', filename='gx/shield-done-480.webp') ~ ' 480w, ' ~ url_for('static', filename='gx/shield-done-960.webp') ~ ' 960w' %}
+<div class="gx-stage {{ cls }}" data-gx-stage data-gx-module="{{ url_for('static', filename='gx/shield3d.js') }}" aria-hidden="true">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="{{ done }}" sizes="{{ sizes }}">
+    <img class="gx-poster" src="{{ url_for('static', filename='gx/shield-start-480.webp') }}" srcset="{{ start }}" sizes="{{ sizes }}" width="480" height="480" alt="" loading="lazy" decoding="async">
+  </picture>
+</div>
+{%- endmacro %}
+
+{% macro gx_img(name, width, height, alt) -%}
+<img src="{{ url_for('static', filename='gx/' ~ name ~ '.webp') }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}" loading="lazy" decoding="async">
+{%- endmacro %}
+
+{% macro showcase() -%}
+{#- Real screens of the app (tools/gx_render.py shots: the demo `flask seed-demo` makes, with made-up names), in a
+    laptop, a window and a phone that lean toward the pointer and drift a little with the scroll (gx.js). -#}
+<section class="gx-showcase" aria-labelledby="gx-inside" data-gx-showcase>
+  <h2 id="gx-inside">Inside the app</h2>
+  <div class="gx-scene" data-gx-tilt="3">
+    <figure class="gx-device gx-laptop">
+      <div class="gx-screen">{{ gx_img('app-overview', 1280, 800, 'The overview of a made-up pharmacy: 2 blocked, 3 warnings and 11 cleared, with what needs attention first and what comes due next.') }}</div>
+      <div class="gx-laptop-base" aria-hidden="true"></div>
+      <figcaption>The overview</figcaption>
+    </figure>
+    <figure class="gx-device gx-window" data-gx-depth="18">
+      <div class="gx-window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="gx-screen">{{ gx_img('app-summary', 1000, 644, 'The inspection-ready summary: where things stand, each checklist\'s totals and what needs action, on one page to print.') }}</div>
+      <figcaption>The inspection-ready summary</figcaption>
+    </figure>
+    <figure class="gx-device gx-phone" data-gx-depth="36">
+      <div class="gx-screen">{{ gx_img('app-lesson', 600, 1298, 'A Future Owner Academy lesson on a phone: a Business Words card explaining minutes, with Back and Next.') }}</div>
+      <figcaption>An Academy lesson</figcaption>
+    </figure>
+  </div>
+  <p class="hint">Screens from the demo, with made-up names.</p>
+</section>
+{%- endmacro %}

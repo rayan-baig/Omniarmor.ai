@@ -1,9 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Compliance checks for {{ facts.industries }} industries{% endblock %}
 {% from "_shots.html" import hero_shot, phone_shot, how_it_works %}
+{% from "_gx.html" import shield_stage, showcase %}
 {% block content %}
 <div class="hero-split">
 <section class="hero">
+  {#- 1.30.0: the signature shield. On a phone it sits small at the top right, beside the line above the headline;
+      on a computer it is the big one beside the headline (gx-hero-side). Only the one that shows comes to life. -#}
+  {{ shield_stage('gx-stage-phone', '(max-width: 959px) 120px, 1px') }}
   <p class="eyebrow">{{ facts.industries }} industries · {{ facts.checks }} checks · daily reminders</p>
   <h1><span class="blend-text">Catch the fine</span> before it catches you.</h1>
   {#- 1.18.0: on a phone the lead is three lines at most, so the picture's Blocked and Warning rows show in the
@@ -19,12 +23,17 @@
   <p class="hint" data-demo-hint>The demo is a pretend restaurant you can click around, no sign-up.</p>
   {% include "_plan_summary.html" %}
 </section>
-{{ hero_shot('biz') }}
+<div class="gx-hero-side">
+  {{ shield_stage('gx-stage-side', '(min-width: 960px) 460px, 1px') }}
+  {{ hero_shot('biz') }}
+</div>
 </div>
 <section class="hero-more">
   <p class="hint">Questions about the trial, prices, reminders or your data? <a href="{{ url_for('public.help') }}">Read the help page</a>.</p>
   <p class="trade-note" data-schools-link><strong>Teaching a class?</strong> The Future Owner Academy for schools has its own page, prices and classroom demo: <a href="{{ url_for('public.academy_schools') }}">the Academy for schools</a>.</p>
 </section>
+
+{{ showcase() }}
 
 {{ how_it_works('biz', facts.reminder_days) }}
 

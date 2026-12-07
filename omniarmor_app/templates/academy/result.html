@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "academy/_art.html" import armo, avatar, hue, level_icon, star, stars %}
+{% from "academy/_art.html" import armo, avatar, badge, hue, level_icon, star, stars %}
 {% block title %}{{ world.title }}, stage {{ stage }} results{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='academy.css') }}">
@@ -58,6 +58,12 @@
       <p class="ac-kicker">{{ world.title }} · stage {{ stage }}</p>
       <h2 class="ac-title" id="celebrate-title">{{ 'Perfect!' if earned_stars == 3 else 'Stage passed!' }}</h2>
       <div class="ac-big-stars ac-celebrate-stars">{{ stars(earned_stars, 44) }}</div>
+      {#- 1.30.0: the track's badge, its ring filling to the lessons done on it now, and a check that locks in on
+          it: a short, calm moment (app.css; still with less motion). Only when this lesson was passed for the
+          first time. -#}
+      {% if first_clear and summary.track.lessons %}
+      <p class="gx-earned" data-gx-earned>{{ badge(summary.track.key, 56, summary.done * 100.0 / summary.track.lessons) }}<span><b>{{ "{:,}".format(summary.done) }}</b> of {{ "{:,}".format(summary.track.lessons) }} {{ summary.track.name }} lessons</span></p>
+      {% endif %}
       <p class="ac-lead">{% if new_rank %}Your picture grew: you're now {{ 'an' if new_rank[0] in 'AEIOU' else 'a' }} {{ new_rank }}!{% elif first_clear and next_stage %}Stage {{ next_stage }} is open.{% elif first_clear %}You cleared all of {{ world.title }}!{% else %}{{ score }} of {{ total }} right.{% endif %}</p>
       <div class="ac-actions">
         <button type="button" class="btn ac-btn" data-celebrate-close>Keep going</button>

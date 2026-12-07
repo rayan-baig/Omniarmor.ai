@@ -1391,7 +1391,9 @@
       ".hero-shot", "details > summary",
       // 1.21.0: a page's small notes, like the class page's "A lesson is one level passed..." just above the tab
       // bar, where the peeking robot covered a word.
-      ".hint"],
+      ".hint",
+      // 1.30.0: the signature shield by the headline, and the app's screens in their devices.
+      ".gx-stage", ".gx-scene"],
     // On a phone the robot stays in the bottom-right corner, the one corner
     // it shares with Armo, and only one of them shows (app.css, "One helper,
     // one corner"); tucked away it shrinks there, never off the edge. The

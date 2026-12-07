@@ -919,3 +919,138 @@ body.has-tabs .pilot-root.pilot-at-br,body.has-tabs .pilot-root.pilot-at-tr{righ
   body.has-tabs:not(.lesson-view) .companion-bubble{margin:0 0 6px;border-radius:16px 16px 4px 16px}
   body.has-tabs:not(.lesson-view) .companion-bubble::after{left:auto;right:22px}
 }
+
+/* The moving graphics (1.30.0): the signature shield, the app in its devices, rings and count-ups. Motion uses the
+   UI easing, cubic-bezier(.2,.8,.2,1), plays once, and stops for anyone who asks for less motion (the rule above
+   turns every animation off; gx.js does nothing then). Canvases never take a tap or a scroll. */
+.gx-stage{position:relative;pointer-events:none}
+.gx-stage picture,.gx-stage .gx-poster{display:block;width:100%;height:100%}
+.gx-stage picture{position:relative}
+/* The glow behind the shield, as bright as the scene says (--gx-glow, from shield3d.js): it brightens as the last
+   check locks in, then breathes. The poster has none of its own, so the glow is the same with or without the 3D. */
+.gx-stage::before{content:"";position:absolute;inset:3%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(245,146,52,.55),rgba(229,38,28,.48) 34%,rgba(229,38,28,.17) 64%,transparent);
+  opacity:calc(.3 + var(--gx-glow,.32) * 1.2)}
+@media (prefers-reduced-motion:reduce){.gx-stage{--gx-glow:.5}}
+.gx-stage .gx-poster{object-fit:contain}
+.gx-stage .gx-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* The canvas's first frame is the poster, so the swap is not seen. */
+.gx-stage.gx-live .gx-poster{visibility:hidden}
+
+/* The home page's hero: the shield small at the top right on a phone, big beside the headline on a computer, with
+   the app's picture in a phone in front of it. */
+.hero-split .hero{position:relative}
+.gx-stage-phone{position:absolute;top:72px;right:0;width:120px;height:120px}
+@media (max-width:959px){
+  .gx-hero-side{display:none}
+  .gx-stage-phone + .eyebrow{padding-right:128px}
+}
+@media (max-width:560px){.gx-stage-phone{top:28px;width:112px;height:112px}}
+@media (max-width:359px){
+  .gx-stage-phone{width:88px;height:88px}
+  .gx-stage-phone + .eyebrow{padding-right:94px}
+}
+@media (min-width:960px){
+  .gx-stage-phone{display:none}
+  .hero-split:has(> .gx-hero-side){grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px}
+  .gx-hero-side{position:relative;align-self:stretch;min-height:640px}
+  .gx-stage-side{position:absolute;top:8px;right:0;width:min(500px,100%);aspect-ratio:1}
+  .gx-hero-side .hero-shot-side{position:absolute;left:0;bottom:24px;z-index:1;width:min(232px,50%);max-width:none;margin:0;
+    transform:perspective(1400px) rotateY(12deg) rotateX(2deg) rotateZ(-1deg);transform-origin:0 100%}
+  .gx-hero-side .hero-shot-side img{aspect-ratio:3/5;object-fit:cover;object-position:top;border:7px solid #1D1A18;border-radius:30px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.07),0 30px 70px rgba(0,0,0,.7),0 0 70px rgba(229,38,28,.16)}
+}
+@media (min-width:1320px){.gx-stage-side{right:-48px;width:min(540px,calc(100% + 48px))}}
+
+/* Inside the app: a laptop, a window and a phone, each a real screen of the demo. They lean toward the pointer
+   (--rx, --ry from gx.js) on top of their resting angle (--bx, --by), and drift with the scroll. */
+.gx-showcase{margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+.gx-showcase > .hint{margin-top:18px}
+.gx-scene{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:20px 16px;padding:12px 0 0}
+.gx-scene::before{content:"";position:absolute;z-index:-1;inset:8% 6% 4%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(229,38,28,.20),rgba(245,146,52,.06) 60%,transparent)}
+.gx-device{margin:0;position:relative;min-width:0;transform:perspective(1600px) rotateX(calc(var(--bx,0deg) + var(--rx,0deg))) rotateY(calc(var(--by,0deg) + var(--ry,0deg)));
+  transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gx-device figcaption{margin-top:10px;font-size:13px;color:var(--faint)}
+.gx-screen{position:relative;overflow:hidden;background:#0B0A09}
+.gx-screen img{display:block;width:100%;height:auto}
+.gx-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 38%)}
+.gx-laptop{grid-column:1 / -1}
+.gx-laptop .gx-screen{border:9px solid #1C1A18;border-bottom-width:12px;border-radius:14px 14px 4px 4px;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 34px 80px rgba(0,0,0,.6)}
+.gx-laptop-base{height:12px;margin:0 -3%;border-radius:0 0 12px 12px;background:linear-gradient(#3B3632,#191715);box-shadow:0 16px 36px rgba(0,0,0,.55)}
+.gx-window .gx-screen{border-radius:0 0 10px 10px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 26px 60px rgba(0,0,0,.6)}
+.gx-window-bar{display:flex;gap:6px;align-items:center;height:22px;padding:0 10px;border-radius:10px 10px 0 0;background:#211E1B;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.gx-window-bar i{width:8px;height:8px;border-radius:50%;background:#3E3833}
+.gx-window-bar i:first-child{background:var(--red)}
+.gx-phone{grid-row:2;grid-column:1}
+.gx-phone .gx-screen{border:6px solid #1C1A18;border-radius:26px;aspect-ratio:9/17;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 28px 60px rgba(0,0,0,.65)}
+.gx-phone .gx-screen img{height:100%;object-fit:cover;object-position:top}
+.gx-window{grid-row:2;grid-column:2;align-self:start}
+@media (min-width:900px){
+  .gx-scene{display:block;padding:20px 0 12px}
+  .gx-laptop{width:62%;--by:9deg;--bx:3deg;z-index:2}
+  .gx-window{position:absolute;top:0;right:0;width:40%;--by:-11deg;--bx:2deg;z-index:1}
+  .gx-phone{position:absolute;right:3%;bottom:-8px;width:15%;--by:-9deg;--bx:3deg;z-index:3}
+}
+.how-steps .shot img{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.how-steps li:hover .shot img{transform:translateY(-4px);box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 0 1px rgba(247,116,58,.25)}}
+
+/* Rings: the overview's status totals, and a share of a track's lessons. They fill once as the page opens. */
+.gx-ring{flex:none;display:block;filter:drop-shadow(0 0 16px rgba(229,38,28,.22))}
+.gx-ring circle,.gx-badge-ring circle,.gx-pic-ring > svg circle{fill:none}
+.gx-ring circle{stroke-width:9}
+.gx-ring-track{stroke:var(--line)}
+.gx-ring-seg.BLOCKED{stroke:var(--block)}.gx-ring-seg.WARNING{stroke:var(--warn)}.gx-ring-seg.CLEARED{stroke:#6E645A}.gx-ring-seg.NONE{stroke:#3A3430}
+.gx-ring-mark{fill:none;stroke:url(#blend);stroke-width:3.5;stroke-linejoin:round}
+.gx-ring-tick{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.gx-ring-fill{stroke:url(#blend);stroke-linecap:round}
+/* On a phone the ring sits small at the right of the heading, so the page starts no lower. */
+@media (max-width:640px){
+  .page-head:has(> .gx-ring){position:relative}
+  .page-head:has(> .gx-ring) > div{padding-right:64px}
+  .page-head > .gx-ring{position:absolute;right:0;bottom:16px;width:54px;height:54px}
+}
+@media print{.gx-ring,.gx-stage,.gx-showcase{display:none}}
+
+/* A track's badge: the 3D shield's picture with the emblem's own picture on it, and maybe a ring. */
+.gx-badge{position:relative;display:inline-block;flex:none;vertical-align:middle}
+.gx-badge > img{display:block;width:100%;height:100%}
+.gx-badge-glyph{position:absolute;left:18%;top:16%;width:66%;height:66%}
+.gx-s36{width:36px;height:36px}.gx-s44{width:44px;height:44px}.gx-s56{width:56px;height:56px}.gx-s88{width:88px;height:88px}
+.gx-badge-ring{position:absolute;inset:-12%;width:124%;height:124%}
+.gx-badge-ring circle{stroke-width:4}
+.gx-badge-ring .gx-ring-track,.gx-pic-ring > svg .gx-ring-track{stroke:rgba(233,226,216,.1)}
+.gx-pic-ring{position:relative;display:grid;place-items:center;width:96px;height:96px}
+.gx-pic-ring > svg{position:absolute;inset:0;width:100%;height:100%}
+.gx-pic-ring > svg circle{stroke-width:3.5}
+.gx-earned{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 0;font-size:15px;color:var(--muted)}
+.gx-earned b{color:var(--ink);font-variant-numeric:tabular-nums}
+.gx-earned .gx-badge::before{content:"";position:absolute;inset:-36%;z-index:-1;border-radius:50%;opacity:0;
+  background:radial-gradient(closest-side,rgba(245,146,52,.45),transparent)}
+
+/* Depth on the signed-in screens: cards lift a little, rows answer the pointer. Light CSS only. */
+@media screen{
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 120px),var(--raise);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 40px rgba(0,0,0,.22)}
+  a.row{transition:background-color .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s cubic-bezier(.2,.8,.2,1),transform .2s cubic-bezier(.2,.8,.2,1)}
+  a.row:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(247,116,58,.22),0 12px 26px rgba(0,0,0,.35)}
+}
+
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes gx-grow{from{transform:scaleX(0)}}
+  @keyframes gx-rise{from{opacity:0;transform:translateY(8px)}}
+  @keyframes gx-ring-in{from{stroke-dasharray:0 100}}
+  @keyframes gx-pop{from{opacity:0;transform:scale(.7)}}
+  @keyframes gx-halo{35%{opacity:1}to{opacity:0}}
+  @keyframes gx-tick{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+  .bar span{transform-origin:0 50%;animation:gx-grow .9s cubic-bezier(.2,.8,.2,1) both}
+  .bar span:nth-child(2){animation-delay:.08s}.bar span:nth-child(3){animation-delay:.16s}.bar span:nth-child(4){animation-delay:.24s}
+  .ov-col .list > li{animation:gx-rise .5s cubic-bezier(.2,.8,.2,1) both}
+  .ov-col .list > li:nth-child(2){animation-delay:.05s}.ov-col .list > li:nth-child(3){animation-delay:.1s}
+  .ov-col .list > li:nth-child(4){animation-delay:.15s}.ov-col .list > li:nth-child(n+5){animation-delay:.2s}
+  .gx-ring-seg,.gx-ring-fill{animation:gx-ring-in 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .gx-ring-seg:nth-of-type(2){animation-delay:.1s}.gx-ring-seg:nth-of-type(3){animation-delay:.2s}.gx-ring-seg:nth-of-type(4){animation-delay:.3s}
+  .gx-ring-tick{stroke-dasharray:40;animation:gx-tick .5s .7s cubic-bezier(.2,.8,.2,1) both}
+  .gx-earned .gx-badge > img,.gx-earned .gx-badge > .gx-badge-glyph{animation:gx-pop .6s .15s cubic-bezier(.2,.8,.2,1) both}
+  .gx-earned .gx-ring-fill{animation-delay:.35s}
+  .gx-earned .gx-badge::before{animation:gx-halo 1.3s 1s cubic-bezier(.2,.8,.2,1) both}
+}

@@ -3,6 +3,34 @@
 What changed in OmniArmor (called Aegizyn in 1.24.0 and 1.25.0), in plain words, newest first. The version number
 lives in `omniarmor_app/version.py`; the Settings page and `/healthz` show it.
 
+## 1.30.0 (7 December 2026)
+
+3D and moving graphics, the same craft as MTRX Horizyn's other apps. Words, names and prices are as they were.
+
+- **The home page has OmniArmor's own shield, in 3D.** Beside the headline a faceted glass shield floats with
+  check marks orbiting it; as the page opens they lock into its ring one by one, the ring fills, and the shield
+  glows, then it idles slowly and leans a few degrees with the pointer. On a phone it sits small at the top
+  right, beside the line above the headline, so the first screen still shows the app's Blocked and Warning rows.
+  The app's picture beside the headline is now in a phone frame in front of it. The scene is drawn in code
+  (`static/gx/shield3d.js`, hand-written WebGL: no library, no downloaded model or art), and the page first
+  shows a picture of its first frame in the same place, so nothing jumps; the scene loads only after the page
+  has painted and only near the screen, stops off screen or in a hidden tab, and is not loaded at all for anyone
+  who asks for less motion (they see the shield with its checks locked in), with Save-Data, with less than 4 GB
+  of memory or without WebGL.
+- **Inside the app, on the home page:** the overview in a laptop, the inspection-ready summary in a window and
+  an Academy lesson in a phone, real screens of the demo `flask seed-demo` makes (made-up names). They lean
+  toward the pointer and drift a little with the scroll. How it works' pictures lift when pointed at.
+- **The Academy's tracks are glass badges** in their own colours, pictures of the same 3D shield with each
+  track's emblem on it, on the Academy page and the track picker. A ring round each learner's picture (and round
+  a track already started) fills to the share of its lessons done, and the count counts up. Passing a lesson for
+  the first time adds a short, calm moment to the celebration: the track's badge, its ring filling, and the
+  lessons done on it.
+- **Home moves once as it opens:** the totals count up, their bar grows, a ring beside Overview fills with the
+  same totals, and the Needs attention and Coming due rows rise in. Cards have a little depth and rows lift when
+  pointed at. Light CSS only on the working screens, and none of it with less motion.
+- `tools/gx_render.py` makes the posters, the badges and the app's screens again, and measures frames per
+  second, script bytes and overflow in a browser (Playwright, not needed to run the app).
+
 ## 1.29.0 (28 November 2026)
 
 Fixes from a strict seventeenth review.

@@ -229,7 +229,7 @@ class TestHomePicturesOnAPhone(unittest.TestCase):
 class TestVersion(unittest.TestCase):
     def test_version_and_changelog(self):
         from omniarmor_app.version import __version__
-        self.assertEqual(__version__, "1.29.0")
+        self.assertGreaterEqual(tuple(map(int, __version__.split("."))), (1, 29, 0))
         log = read("CHANGELOG.md")
         self.assertIn("## 1.29.0 (28 November 2026)", log)
         self.assertLess(log.index("## 1.29.0"), log.index("## 1.28.0"))

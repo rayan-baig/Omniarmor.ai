@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "academy/_art.html" import armo, avatar, emblem, stars %}
+{% from "academy/_art.html" import armo, avatar, badge, stars %}
 {% from "academy/_offer.html" import academy_offer %}
 {% from "_empty.html" import empty %}
 {% block title %}Future Owner Academy{% endblock %}
@@ -33,7 +33,7 @@
 
   <ul class="ac-tracks-mini" aria-label="Tracks">
     {% for t in tracks %}
-      <li>{{ emblem(t.key, 44) }}<span><strong>{{ t.name }}</strong><small data-lesson-count="{{ t.lessons }}">{{ t.level }} · {{ "{:,}".format(t.lessons) }} lessons{% if quests %} · {{ plus_quests(quests) }}{% endif %}</small></span></li>
+      <li>{{ badge(t.key, 44) }}<span><strong>{{ t.name }}</strong><small data-lesson-count="{{ t.lessons }}">{{ t.level }} · {{ "{:,}".format(t.lessons) }} lessons{% if quests %} · {{ plus_quests(quests) }}{% endif %}</small></span></li>
     {% endfor %}
   </ul>
 
@@ -43,10 +43,12 @@
       {% for s in summaries %}
         <li>
           <a class="ac-learner" href="{{ url_for('academy.level_map', learner_id=s.learner.id) }}">
-            {{ avatar(s.learner.avatar, avatars, 76, s.tier) }}
+            {#- 1.30.0: a ring round the picture fills to the share of the track's lessons done, once, and the count
+                counts up to it (gx.js). -#}
+            <span class="gx-pic-ring" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><circle class="gx-ring-track" cx="50" cy="50" r="46" pathLength="100"/><circle class="gx-ring-fill" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="{{ '%.1f'|format(s.done * 100.0 / s.total if s.total else 0) }} 100" transform="rotate(-90 50 50)"/></svg>{{ avatar(s.learner.avatar, avatars, 76, s.tier) }}</span>
             <span class="ac-learner-name">{{ s.learner.nickname }}</span>
             <span class="ac-learner-meta">{{ s.track.name }} · {{ s.rank }}</span>
-            <span class="ac-learner-meta" data-lesson-count="{{ s.total }}">{{ s.done }}/{{ "{:,}".format(s.total) }} lessons{% if s.quests %} · {{ plus_quests(s.quests) }}{% endif %} · {{ s.stars|plural('star') }}{% if s.streak %} · {{ s.streak }}-day streak{% endif %}</span>
+            <span class="ac-learner-meta" data-lesson-count="{{ s.total }}" data-gx-count>{{ s.done }}/{{ "{:,}".format(s.total) }} lessons{% if s.quests %} · {{ plus_quests(s.quests) }}{% endif %} · {{ s.stars|plural('star') }}{% if s.streak %} · {{ s.streak }}-day streak{% endif %}</span>
             {% if s.certificate %}<span class="ac-badge">{{ s.certificate }}</span>{% endif %}
           </a>
         </li>
@@ -90,7 +92,7 @@
         {% for t in tracks %}
           <label class="ac-track-pick">
             <input type="radio" name="track" value="{{ t.key }}" {% if loop.first %}checked{% endif %}>
-            {{ emblem(t.key, 36) }}<span><strong>{{ t.name }}</strong><small data-lesson-count="{{ t.lessons }}">{{ t.level }} · {{ "{:,}".format(t.lessons) }} lessons</small></span>
+            {{ badge(t.key, 36) }}<span><strong>{{ t.name }}</strong><small data-lesson-count="{{ t.lessons }}">{{ t.level }} · {{ "{:,}".format(t.lessons) }} lessons</small></span>
           </label>
         {% endfor %}
       </div>

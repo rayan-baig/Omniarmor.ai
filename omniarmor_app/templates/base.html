@@ -37,6 +37,8 @@
   {% endif %}
   <link rel="preload" href="{{ url_for('static', filename='fonts/ibm-plex-sans-400.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  {#- 1.30.0: the moving graphics (count-ups, tilt, and the shield's 3D scene where a page has it). -#}
+  <script src="{{ url_for('static', filename='gx/gx.js') }}" defer></script>
   {% block head %}{% endblock %}
 </head>
 <body{% if g.user %} class="has-tabs{{ ' lesson-view' if lesson_view() }}"{% endif %}>

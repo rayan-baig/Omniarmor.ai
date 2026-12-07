@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "academy/_art.html" import armo, emblem %}
+{% from "academy/_art.html" import armo, badge %}
 {% block title %}Choose your track{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='academy.css') }}">
@@ -22,7 +22,7 @@
       {% for t in tracks %}
         <label class="ac-track ac-track-{{ t.key }}">
           <input type="radio" name="track" value="{{ t.key }}" {% if learner.track == t.key %}checked{% endif %}>
-          {{ emblem(t.key, 88) }}
+          {{ badge(t.key, 88, (done[t.key] * 100.0 / t.lessons) if done[t.key] and t.lessons else none) }}
           <span class="ac-track-level">{{ t.level }}</span>
           <strong class="ac-track-name">{{ t.name }}</strong>
           <span class="ac-track-total" data-lesson-count="{{ t.lessons }}">{{ "{:,}".format(t.lessons) }} business lessons{% if quests %} <small>{{ plus_quests(quests) }}</small>{% endif %}</span>
@@ -32,7 +32,7 @@
             <li>{% if quests %}{{ plus_quests(quests) }}, one for each of your own industries{% else %}A Rule Quest for each of your own industries{% endif %}: {{ t.industry_stages }} lessons each, one per real rule. Other industries' Rule Quests are optional extras</li>
             <li>{{ t.min_questions }} questions a lesson, pass at {{ (t.pass_low * 100)|int }}% to {{ (t.pass_high * 100)|int }}%</li>
           </ul>
-          {% if done[t.key] %}<span class="ac-track-done">{{ "{:,}".format(done[t.key]) }} done</span>{% endif %}
+          {% if done[t.key] %}<span class="ac-track-done" data-gx-count>{{ "{:,}".format(done[t.key]) }} done</span>{% endif %}
           {% if plan.access == 'free' and t.key != 'launchpad' %}<span class="ac-track-lock">Plus</span>{% endif %}
         </label>
       {% endfor %}
